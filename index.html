@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf4df">
+    <title>欢迎来到我的首页</title>
+
+    <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+    <link rel="dns-prefetch" href="https://wsrv.nl">
+    <link
+        rel="preload"
+        as="image"
+        href="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/bg.png&amp;w=1280&amp;output=webp&amp;q=60"
+        fetchpriority="high"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            color: #263b32;
+            background: #f9fcf0;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        img {
+            display: block;
+        }
+
+        /* 欢迎页 */
+        #page-home {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 24px;
+            background-color: #eaf4df;
+            background-image: url("https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/bg.png&w=1280&output=webp&q=60");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: min(440px, 100%);
+            padding: 40px 28px;
+            background: rgba(252, 254, 247, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            text-align: center;
+            color: #263b32;
+            box-shadow: 0 18px 50px rgba(36, 67, 48, 0.2);
+        }
+
+        .avatar {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            margin: 0 auto 18px;
+            background: #e8f0e2;
+            box-shadow: 0 6px 18px rgba(44, 78, 56, 0.18);
+        }
+
+        h1 {
+            margin-bottom: 22px;
+            color: #233d31;
+            font-size: 34px;
+            line-height: 1.2;
+        }
+
+        .info p {
+            margin: 9px 0;
+            color: #4b6357;
+            font-size: 17px;
+        }
+
+        .welcome-text {
+            margin: 32px 0;
+            color: #40594e;
+            line-height: 1.85;
+            font-size: 18px;
+        }
+
+        .enter-btn {
+            padding: 13px 46px;
+            font: inherit;
+            font-size: 20px;
+            font-weight: 700;
+            border: 2px solid #397a50;
+            background: #397a50;
+            color: #fff;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 7px 16px rgba(45, 101, 66, 0.24);
+            transition:
+                transform 0.25s ease,
+                background-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .enter-btn:hover {
+            background: #2d6542;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(45, 101, 66, 0.28);
+        }
+
+        .enter-btn:focus-visible,
+        .back-btn:focus-visible {
+            outline: 3px solid #f0b45a;
+            outline-offset: 3px;
+        }
+
+        /* 兴趣页 */
+        #page-interest {
+            background-color: #f9fcf0;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 0 auto 40px;
+            padding: 10px 24px;
+            border: 2px solid #387038;
+            background: transparent;
+            color: #387038;
+            border-radius: 30px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #387038;
+            color: #fff;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #387038;
+            margin-bottom: 24px;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .book-item,
+        .food-item {
+            background-color: #f4f7ee;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .book-item:nth-child(even),
+        .food-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .book-img,
+        .food-img {
+            width: 220px;
+            height: 160px;
+            flex: 0 0 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #e3ebdc;
+        }
+
+        .book-text,
+        .food-text {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .book-text h3,
+        .food-text h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .book-text p,
+        .food-text p {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .cd-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .cd-item {
+            text-align: center;
+        }
+
+        .cd-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            overflow: hidden;
+        }
+
+        .cd-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .cd-item h4 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .cd-item p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .photo-box {
+            overflow: hidden;
+            border-radius: 14px;
+            background: #e3ebdc;
+        }
+
+        .photo-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .photo-row img {
+            flex: 1 1 0;
+            width: 0;
+            min-width: 0;
+            height: 320px;
+            object-fit: cover;
+            background: #e3ebdc;
+            transition: flex-grow 0.5s ease, filter 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-row:hover img {
+            flex-grow: 0.5;
+            filter: brightness(0.75);
+        }
+
+        .photo-row img:hover {
+            flex-grow: 5;
+            filter: brightness(1);
+        }
+
+        .photo-desc {
+            text-align: center;
+            margin-top: 14px;
+            color: #555;
+        }
+
+        @media (max-width: 700px) {
+            .card {
+                padding: 32px 22px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .book-item,
+            .food-item,
+            .book-item:nth-child(even),
+            .food-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .book-img,
+            .food-img {
+                width: 100%;
+                height: 190px;
+                flex-basis: auto;
+            }
+
+            .cd-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px 12px;
+            }
+
+            .cd-circle {
+                width: 138px;
+                height: 138px;
+            }
+
+            .cd-img {
+                width: 110px;
+                height: 110px;
+            }
+
+            .photo-box {
+                overflow-x: auto;
+            }
+
+            .photo-row {
+                width: max-content;
+            }
+
+            .photo-row img,
+            .photo-row:hover img,
+            .photo-row img:hover {
+                width: 220px;
+                flex: 0 0 220px;
+                height: 300px;
+                filter: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-home">
+    <main class="card">
+        <img
+            class="avatar"
+            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/avatar.png&w=240&h=240&fit=cover&output=webp&q=70"
+            alt="Ren Changhong 的头像"
+            width="104"
+            height="104"
+            decoding="async"
+            fetchpriority="high"
+            onerror="this.onerror=null;this.src='avatar.png'"
+        >
+
+        <h1>Ren Changhong</h1>
+
+        <div class="info">
+            <p>Shandong Normal University</p>
+            <p>School of Computer Science and Technology</p>
+        </div>
+
+        <div class="welcome-text">
+            <p>Welcome to my personal website!</p>
+            <p>If you want to know more about me,</p>
+            <p>please click “Enter”.</p>
+        </div>
+
+        <button
+            class="enter-btn"
+            type="button"
+            onclick="switchPage('interest')"
+        >
+            Enter
+        </button>
+    </main>
+</div>
+
+<main id="page-interest">
+    <div class="wrap">
+        <button
+            class="back-btn"
+            type="button"
+            onclick="switchPage('home')"
+        >
+            ← 返回首页
+        </button>
+
+        <section class="section">
+            <h2 class="section-title">📗 阅读</h2>
+
+            <article class="book-item">
+                <img
+                    class="book-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/book1.png&w=420&output=webp&q=65"
+                    alt="《活着》图片"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='book1.png'"
+                >
+
+                <div class="book-text">
+                    <h3>《活着》</h3>
+                    <p>
+                        “人是为活着本身而活着，而不是为了活着之外的任何事物所活着。”
+                        <br>
+                        福贵的一生经历了太多失去，却依然在岁月里坚守。
+                        这本书让我明白，活着本身就是一种力量，
+                        平凡的生命也有沉甸甸的意义。
+                    </p>
+                </div>
+            </article>
+
+            <article class="book-item">
+                <img
+                    class="book-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/book2.jpg&w=420&output=webp&q=65"
+                    alt="《云边有个小卖部》图片"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='book2.jpg'"
+                >
+
+                <div class="book-text">
+                    <h3>《云边有个小卖部》</h3>
+                    <p>
+                        “为别人活着，也要为自己活着。希望和悲伤，都是一缕光。”
+                        <br>
+                        刘十三的故事里有青春、遗憾和温暖。
+                        在读这本书时，我想起那些遥远的人和事，
+                        也懂得了珍惜当下身边的每一缕光。
+                    </p>
+                </div>
+            </article>
+
+            <article class="book-item">
+                <img
+                    class="book-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/book3.jpg&w=420&output=webp&q=65"
+                    alt="《我与地坛》图片"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='book3.jpg'"
+                >
+
+                <div class="book-text">
+                    <h3>《我与地坛》</h3>
+                    <p>
+                        “命定的局限尽可永在，不屈的挑战却不可须臾或缺。”
+                        <br>
+                        史铁生在地坛里思考生命与命运，
+                        也在母亲的爱里重新获得前行的勇气。
+                        这本书让我学会接受苦难，
+                        也学会在安静中寻找生命的意义。
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">🎵 我喜欢的歌</h2>
+            <p class="section-intro">
+                有些旋律，是某段时光的缩影。
+                它们陪我走过低谷，也见证了闪光。
+            </p>
+
+            <div class="cd-container">
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd1.jpg&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《稻香》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd1.jpg'"
+                        >
+                    </div>
+                    <h4>《稻香》</h4>
+                    <p>“回家吧，回到最初的美好。”</p>
+                </div>
+
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd2.png&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《租购》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd2.png'"
+                        >
+                    </div>
+                    <h4>《租购》</h4>
+                    <p>在歌词里体会现实生活的无奈与挣扎。</p>
+                </div>
+
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd3.png&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《难解》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd3.png'"
+                        >
+                    </div>
+                    <h4>《难解》</h4>
+                    <p>心事千头万绪，许多情绪终究难解。</p>
+                </div>
+
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd4.png&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《勋章》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd4.png'"
+                        >
+                    </div>
+                    <h4>《勋章》</h4>
+                    <p>“前方是未知，迎面是海风。”</p>
+                </div>
+
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd5.png&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《成都》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd5.png'"
+                        >
+                    </div>
+                    <h4>《成都》</h4>
+                    <p>“走到玉林路的尽头，坐在小酒馆的门口。”</p>
+                </div>
+
+                <div class="cd-item">
+                    <div class="cd-circle">
+                        <img
+                            class="cd-img"
+                            src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/cd6.jpg&w=240&h=240&fit=cover&output=webp&q=65"
+                            alt="《梦回还》封面"
+                            width="130"
+                            height="130"
+                            loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
+                            onerror="this.onerror=null;this.src='cd6.jpg'"
+                        >
+                    </div>
+                    <h4>《梦回还》</h4>
+                    <p>万水千山，不忘来路，一曲梦回还。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">📷 摄影</h2>
+            <p class="section-intro">
+                用镜头定格生活的温度，每一张照片都有属于它的故事。
+            </p>
+
+            <div class="photo-box">
+                <div class="photo-row">
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p1.jpg&w=520&output=webp&q=60"
+                        alt="生活照片1"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p1.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p2.jpg&w=520&output=webp&q=60"
+                        alt="生活照片2"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p2.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p3.jpg&w=520&output=webp&q=60"
+                        alt="生活照片3"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p3.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p4.jpg&w=520&output=webp&q=60"
+                        alt="生活照片4"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p4.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p5.jpg&w=520&output=webp&q=60"
+                        alt="生活照片5"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p5.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p6.jpg&w=520&output=webp&q=60"
+                        alt="生活照片6"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p6.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p7.jpg&w=520&output=webp&q=60"
+                        alt="生活照片7"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p7.jpg'"
+                    >
+                    <img
+                        src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/p8.jpg&w=520&output=webp&q=60"
+                        alt="生活照片8"
+                        width="240"
+                        height="320"
+                        loading="lazy"
+                        decoding="async"
+                        fetchpriority="low"
+                        onerror="this.onerror=null;this.src='p8.jpg'"
+                    >
+                </div>
+            </div>
+
+            <p class="photo-desc">鼠标移入可展开</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">🍜 美食</h2>
+            <p class="section-intro">
+                人间烟火气，最抚凡人心。食物是治愈生活的良药。
+            </p>
+
+            <article class="food-item">
+                <img
+                    class="food-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/food1.jpg&w=420&output=webp&q=65"
+                    alt="姜宝富烤肉"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='food1.jpg'"
+                >
+
+                <div class="food-text">
+                    <h3>姜宝富</h3>
+                    <p>心情不好就去吃姜宝富！给到夯！满足！</p>
+                </div>
+            </article>
+
+            <article class="food-item">
+                <img
+                    class="food-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/food2.jpg&w=420&output=webp&q=65"
+                    alt="披萨"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='food2.jpg'"
+                >
+
+                <div class="food-text">
+                    <h3>披萨</h3>
+                    <p>
+                        刚出炉的饼边焦香酥脆，芝士拉出长长的丝。
+                        一口咬下去，饼底的麦香和配料的浓郁在嘴里化开，
+                        快乐就是这么简单。
+                    </p>
+                </div>
+            </article>
+
+            <article class="food-item">
+                <img
+                    class="food-img"
+                    src="https://wsrv.nl/?url=raw.githubusercontent.com/whxhwzj/index/main/food3.jpg&w=420&output=webp&q=65"
+                    alt="米村拌饭"
+                    width="220"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                    fetchpriority="low"
+                    onerror="this.onerror=null;this.src='food3.jpg'"
+                >
+
+                <div class="food-text">
+                    <h3>米村拌饭</h3>
+                    <p>
+                        米饭粒粒分明，配菜铺得满满当当，淋上酱汁用力一拌，
+                        每一勺都是扎实的满足。
+                        忙碌日子里，一碗拌饭就是最好的慰藉。
+                    </p>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+
+<script>
+    function switchPage(pageName) {
+        const homeDom = document.getElementById("page-home");
+        const interestDom = document.getElementById("page-interest");
+
+        if (pageName === "home") {
+            homeDom.style.display = "flex";
+            interestDom.style.display = "none";
+        } else {
+            homeDom.style.display = "none";
+            interestDom.style.display = "block";
+        }
+
+        window.scrollTo(0, 0);
+    }
+</script>
+</body>
+</html>
